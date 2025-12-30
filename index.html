@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background: #ffffff;
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: bold;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #4f46e5;
+    }
+
+    .error {
+      color: #dc2626;
+      font-size: 0.85rem;
+      display: none;
+      margin-top: -0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .success-message {
+      text-align: center;
+      color: #16a34a;
+      font-weight: bold;
+      display: none;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" required />
+      <div class="error" id="nameError">Please enter your name.</div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required />
+      <div class="error" id="emailError">Please enter a valid email.</div>
+
+      <label for="topic">Topic</label>
+      <select id="topic">
+        <option value="">Select a topic</option>
+        <option value="general">General Inquiry</option>
+        <option value="support">Support</option>
+        <option value="feedback">Feedback</option>
+      </select>
+      <div class="error" id="topicError">Please select a topic.</div>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4"></textarea>
+      <div class="error" id="messageError">Message must be at least 10 characters.</div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      Thanks! Your message has been submitted 🎉
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let isValid = true;
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const topic = document.getElementById("topic").value;
+      const message = document.getElementById("message").value.trim();
+
+      document.querySelectorAll(".error").forEach(el => el.style.display = "none");
+
+      if (name === "") {
+        document.getElementById("nameError").style.display = "block";
+        isValid = false;
+      }
+
+      if (!email.includes("@")) {
+        document.getElementById("emailError").style.display = "block";
+        isValid = false;
+      }
+
+      if (topic === "") {
+        document.getElementById("topicError").style.display = "block";
+        isValid = false;
+      }
+
+      if (message.length < 10) {
+        document.getElementById("messageError").style.display = "block";
+        isValid = false;
+      }
+
+      if (isValid) {
+        form.reset();
+        document.getElementById("successMessage").style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>
